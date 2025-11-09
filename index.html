@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DramaBox - Series en Línea</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #202124;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        .google-play-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background-color: white;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .google-play-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            cursor: pointer;
+            color: #5f6368;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #a9a8ad;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .app-header {
+            display: flex;
+            padding: 24px 16px;
+            gap: 16px;
+        }
+
+        .app-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: linear-gradient(100deg, #ff1744 0%, #ff5252 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .app-icon-inner {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff1744;
+        }
+
+        .app-info {
+            flex: 1;
+        }
+
+        .app-title {
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .app-developer {
+            color: #01875f;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .app-subtitle {
+            color: #5f6368;
+            font-size: 12px;
+        }
+
+        .app-stats {
+            display: flex;
+            padding: 16px;
+            gap: 24px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stat {
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+
+        .star {
+            color: #01875f;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #5f6368;
+        }
+
+        .install-section {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .install-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #0a56cf;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .install-btn:hover {
+            background-color: #0a56cf;
+        }
+
+        .install-btn:active {
+            background-color: #0a56cf;
+        }
+
+        .media-carousel {
+            padding: 16px;
+            overflow-x: auto;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .media-scroll {
+            display: flex;
+            gap: 12px;
+        }
+
+        .media-item {
+            flex-shrink: 0;
+            width: 140px;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .media-item:hover {
+            transform: scale(1.05);
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-left: 16px solid white;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            margin-left: 4px;
+        }
+
+        .section {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-arrow {
+            color: #5f6368;
+        }
+
+        .section-description {
+            color: #5f6368;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #f1f3f4;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .app-suggestions {
+            padding: 16px;
+        }
+
+        .suggestions-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .suggestion-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .suggestion-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .suggestion-icon.red {
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+        }
+
+        .suggestion-icon.black {
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+        }
+
+        .suggestion-icon.pink {
+            background: linear-gradient(135deg, #ff4081 0%, #ff80ab 100%);
+        }
+
+        .suggestion-icon.blue {
+            background: linear-gradient(135deg, #2196f3 0%, #64b5f6 100%);
+        }
+
+        .suggestion-icon.purple {
+            background: linear-gradient(135deg, #9c27b0 0%, #ba68c8 100%);
+        }
+
+        .suggestion-icon.cyan {
+            background: linear-gradient(135deg, #00bcd4 0%, #4dd0e1 100%);
+        }
+
+        .suggestion-info {
+            flex: 1;
+        }
+
+        .suggestion-name {
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 2px;
+        }
+
+        .suggestion-meta {
+            font-size: 12px;
+            color: #5f6368;
+        }
+
+        .suggestion-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .rating-value {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .reviews-section {
+            padding: 16px;
+        }
+
+        .rating-overview {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .rating-score {
+            text-align: center;
+        }
+
+        .rating-number {
+            font-size: 48px;
+            font-weight: 300;
+        }
+
+        .rating-stars {
+            color: #01875f;
+            margin: 8px 0;
+        }
+
+        .rating-count {
+            font-size: 12px;
+            color: #5f6368;
+        }
+
+        .rating-bars {
+            flex: 1;
+        }
+
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .bar-label {
+            font-size: 12px;
+            color: #5f6368;
+            width: 8px;
+        }
+
+        .bar-container {
+            flex: 1;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background-color: #01875f;
+        }
+
+        .review {
+            padding: 16px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .reviewer-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #1a73e8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .reviewer-info {
+            flex: 1;
+        }
+
+        .reviewer-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .review-stars {
+            color: #01875f;
+            margin: 4px 0;
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: #5f6368;
+        }
+
+        .review-text {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .review-helpful {
+            font-size: 12px;
+            color: #5f6368;
+            margin-bottom: 8px;
+        }
+
+        .helpful-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .helpful-btn {
+            padding: 6px 16px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            background: white;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            cursor: pointer;
+            color: #5f6368;
+            text-decoration: none;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: #1a73e8;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+        }
+
+        .nav-label {
+            font-size: 12px;
+        }
+
+        .link {
+            color: #1a73e8;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="google-play-header">
+            <div class="google-play-logo">
+                <img src="assets/store.png" alt="Store Logo" style="height: 40px; object-fit: contain;">
+            </div>
+            <div class="header-icons">
+                <svg class="header-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <svg class="header-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                </svg>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+
+        <div class="app-header">
+            <div class="app-icon">
+    <div class="app-icon-inner" style="overflow: hidden;">
+        <img src="assets/logo.png" alt="App Icon" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+</div>
+
+            <div class="app-info">
+                <div class="app-title">DramaBox - Series en Línea</div>
+                <div class="app-developer">STORYMATRIX</div>
+                <div class="app-subtitle">Contiene anuncios • Compras desde la app</div>
+            </div>
+        </div>
+
+        <div class="app-stats">
+            <div class="stat">
+                <div class="stat-value">
+                    <span>4.6</span>
+                    <span class="star">★</span>
+                </div>
+                <div class="stat-label">3 M opiniones</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#5f6368">
+                        <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z"/>
+                    </svg>
+                    <span>48 MB</span>
+                </div>
+                <div class="stat-label"></div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#5f6368">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <span>Adolescentes</span>
+                </div>
+                <div class="stat-label"></div>
+            </div>
+        </div>
+
+        <div class="install-section">
+            <button class="install-btn" onclick="downloadApp('DramaBox.apk')">Instalar</button>
+        </div>
+
+        <div class="media-carousel">
+            <div class="media-scroll">
+                <div class="media-item" onclick="downloadApp('DramaBox.apk')">
+                    <img src="assets/img1.webp" alt="Imagen 1">
+                    <div class="play-overlay">
+                        <div class="play-icon"></div>
+                    </div>
+                </div>
+
+                <div class="media-item" onclick="downloadApp('Despues-del-adios.apk')">
+                    <img src="assets/img2.webp" alt="Imagen 2">
+                </div>
+
+                <div class="media-item" onclick="downloadApp('Drama-3.apk')">
+                    <img src="assets/img3.webp" alt="Imagen 3">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>Acerca de esta app</span>
+                <span class="section-arrow">→</span>
+            </div>
+            <div class="section-description">
+                DramaBox es plataforma streaming HD con diversos cortos de drama originales.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="badge">#2 más exitosos (gratuitos) en la categoría</div>
+            <div class="badge">Dramas cortos</div>
+        </div>
+
+        <div class="app-suggestions">
+            <div class="suggestions-title">Patrocinado • Sugerencias para ti</div>
+
+           <div class="suggestion-item" onclick="downloadApp('GoodShort.apk')">
+    <div class="suggestion-icon red">
+        <img src="assets/1.png" alt="Icono de la app" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+    </div>
+    <div class="suggestion-info">
+        <div class="suggestion-name">GoodShort - Dramas Cortos Hub</div>
+        <div class="suggestion-meta">Entretenimiento • Dramas cortos</div>
+        <div class="suggestion-rating">
+            <span class="rating-value">4.9★</span>
+            <span class="suggestion-meta">26 MB</span>
+        </div>
+    </div>
+</div>
+
+          <div class="suggestion-item" onclick="downloadApp('ShortMax.apk')">
+    <div class="suggestion-icon black">
+        <img src="assets/2.png" alt="Icono de la app" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+    </div>
+    <div class="suggestion-info">
+        <div class="suggestion-name">ShortMax - Watch Dramas & Show</div>
+        <div class="suggestion-meta">Entretenimiento • Dramas cortos</div>
+        <div class="suggestion-rating">
+            <span class="rating-value">4.6★</span>
+            <span class="suggestion-meta">41 MB</span>
+        </div>
+    </div>
+</div>
+
+         <div class="suggestion-item" onclick="downloadApp('MoboReels.apk')">
+    <div class="suggestion-icon pink">
+        <img src="assets/3.png" alt="Icono de la app" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+    </div>
+    <div class="suggestion-info">
+        <div class="suggestion-name">MoboReels: Good Reel Short TV</div>
+        <div class="suggestion-meta">Entretenimiento • Dramas cortos</div>
+        <div class="suggestion-rating">
+            <span class="rating-value">4.7★</span>
+            <span class="suggestion-meta">36 MB</span>
+        </div>
+    </div>
+</div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>Más apps para probar</span>
+                <span class="section-arrow">→</span>
+            </div>
+           <div style="display: flex; gap: 16px; margin-top: 16px; overflow-x: auto;">
+
+    <div style="text-align: center; min-width: 80px;" onclick="downloadApp('Viki.apk')">
+        <div style="width: 80px; height: 80px; border-radius: 16px; overflow: hidden; margin-bottom: 8px; cursor: pointer;">
+            <img src="assets/4.png" alt="Viki Icon" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="font-size: 12px;">Viki: doramas en español</div>
+        <div style="font-size: 11px; color: #5f6368;">4.1★</div>
+    </div>
+
+    <div style="text-align: center; min-width: 80px;" onclick="downloadApp('Truecaller.apk')">
+        <div style="width: 80px; height: 80px; border-radius: 16px; overflow: hidden; margin-bottom: 8px; cursor: pointer;">
+            <img src="assets/5.png" alt="Truecaller Icon" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="font-size: 12px;">Truecaller</div>
+        <div style="font-size: 11px; color: #5f6368;">4.7★</div>
+    </div>
+
+    <div style="text-align: center; min-width: 80px;" onclick="downloadApp('Canva.apk')">
+        <div style="width: 80px; height: 80px; border-radius: 16px; overflow: hidden; margin-bottom: 8px; cursor: pointer;">
+            <img src="assets/6.png" alt="Canva Icon" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="font-size: 12px;">Canva: Editor de Video y Fotos</div>
+        <div style="font-size: 11px; color: #5f6368;">4.7★</div>
+    </div>
+
+</div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>Apps similares</span>
+                <span class="section-arrow">→</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>Seguridad de los datos</span>
+                <span class="section-arrow">˅</span>
+            </div>
+        </div>
+
+        <div class="reviews-section">
+            <div class="section-title">
+                <span>Calificaciones y opiniones</span>
+                <span class="section-arrow">→</span>
+            </div>
+
+            <div class="rating-overview">
+                <div class="rating-score">
+                    <div class="rating-number">4.6</div>
+                    <div class="rating-stars">★★★★☆</div>
+                    <div class="rating-count">3,642,376</div>
+                </div>
+                <div class="rating-bars">
+                    <div class="rating-bar">
+                        <div class="bar-label">5</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 68%"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="bar-label">4</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 18%"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="bar-label">3</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 7%"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="bar-label">2</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 3%"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="bar-label">1</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 4%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review">
+                <div class="review-header">
+                    <div class="reviewer-avatar">C</div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-name">Carmelo Castaneda</div>
+                    </div>
+                    <svg width="4" height="16" viewBox="0 0 4 16" fill="#5f6368">
+                        <circle cx="2" cy="2" r="2"/>
+                        <circle cx="2" cy="8" r="2"/>
+                        <circle cx="2" cy="14" r="2"/>
+                    </svg>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-date">12/10/2024</div>
+                <div class="review-text">
+                    GRACIAS DRAMABOX ES LA MEJOR APP, aunque es una app de pago da muy buenas opciones para ver las series solamente viendo anuncios, ya he visto mucha...
+                </div>
+                <div class="review-helpful">Esta opinión le resultó útil a 9,186 personas</div>
+                <div style="font-size: 12px; color: #5f6368; margin-bottom: 8px;">¿Te resultó útil esta opinión?</div>
+                <div class="helpful-buttons">
+                    <button class="helpful-btn">Sí</button>
+                    <button class="helpful-btn">No</button>
+                </div>
+            </div>
+
+            <div class="review">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background-color: #f57c00;">R</div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-name">Rolando Méndez Acosta</div>
+                    </div>
+                    <svg width="4" height="16" viewBox="0 0 4 16" fill="#5f6368">
+                        <circle cx="2" cy="2" r="2"/>
+                        <circle cx="2" cy="8" r="2"/>
+                        <circle cx="2" cy="14" r="2"/>
+                    </svg>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-date">2/11/2025</div>
+                <div class="review-text">
+                    Llevo un día usándolo, me gusta lo que he visto hasta ahora, pero, y siempre hay un pero, cuando estás viendo un video, por capítulos o de la forma que...
+                </div>
+                <div class="review-helpful">Esta opinión le resultó útil a 159 personas</div>
+                <div style="font-size: 12px; color: #5f6368; margin-bottom: 8px;">¿Te resultó útil esta opinión?</div>
+                <div class="helpful-buttons">
+                    <button class="helpful-btn">Sí</button>
+                    <button class="helpful-btn">No</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; padding: 20px;">
+                <a href="#" class="link">Ver todas las opiniones</a>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item">
+                <div class="nav-icon" style="width: 26px; height: 26px; overflow: hidden; border-radius: 6px;">
+                    <img src="assets/juegos.png" alt="Juegos" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="nav-label">Juegos</div>
+            </div>
+
+            <div class="nav-item">
+                <div class="nav-icon" style="width: 26px; height: 26px; overflow: hidden; border-radius: 6px;">
+                    <img src="assets/app.png" alt="Apps" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="nav-label">Apps</div>
+            </div>
+
+            <div class="nav-item active">
+                <div class="nav-icon" style="width: 26px; height: 26px; overflow: hidden; border-radius: 6px;">
+                    <img src="assets/buscar.png" alt="Buscar" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="nav-label">Buscar</div>
+            </div>
+
+            <div class="nav-item">
+                <div class="nav-icon" style="width: 26px; height: 26px; overflow: hidden; border-radius: 6px;">
+                    <img src="assets/libros.png" alt="Libros" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="nav-label">Libros</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function downloadApp(filename) {
+            const link = document.createElement('a');
+            link.href = filename;
+            link.download = filename;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            alert('Descargando ' + filename + '...');
+        }
+    </script>
+</body>
+</html>
